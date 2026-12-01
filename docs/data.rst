@@ -441,30 +441,62 @@ data, you will need scan UIDs.  For example:
 
 .. code-block:: text
 
-   In [8]: client['5b3b526c-f3d4-4bac-86a5-394835fe06a7']['primary']['data']
-   Out[8]: <DatasetClient ['time', 'It', 'dcm_energy', 
-		'dcm_energy_setpoint', 'I0', 
-		'7-element SDD_channel01_xrf', 'Hf1', 
-		'7-element SDD_channel02_xrf', 'Hf2', 
-		'7-element SDD_channel03_xrf', 'Hf3',
-		'7-element SDD_channel04_xrf', 'Hf4',
-		'7-element SDD_channel05_xrf', 'Hf5',
-		'7-element SDD_channel06_xrf', 'Hf6',
-		'7-element SDD_channel07_xrf', 'Hf7',
-		'dwti_dwell_time', 'dwti_dwell_time_setpoint', 'Ir']>
+   In [8]: client['5b3b526c-f3d4-4bac-86a5-394835fe06a7']['primary']
+   Out[8]: <CompositeClient {'seq_num', 'time', 'I0', 'It', 'Ir', 'Hf1', ...} ~37 entries>
 
 The measurement in this example was fluorescence XAS using the
-7-element detector.  So |mu|\ (E) data can be plotted like so:
+7-element detector.  You can see the contents of the primary stream like so:
+
+.. code-block:: text
+
+   In [16]: client['5b3b526c-f3d4-4bac-86a5-394835fe06a7']['primary'].read()
+   Out[16]: 
+   <xarray.Dataset> Size: 79MB
+   Dimensions:                      (dim0: 346, time: 346, bin_count: 4096)
+   Coordinates:
+       time                         (dim0) float64 3kB 1.73e+09 ... 1.73e+09
+   Dimensions without coordinates: dim0, bin_count
+   Data variables: (12/36)
+       Hf4                          (dim0) float64 3kB 74.12 50.08 ... 3.172e+04
+       ts_Hf5                       (dim0) float64 3kB 1.73e+09 ... 1.73e+09
+       ts_I0                        (dim0) float64 3kB 1.709e+09 ... 1.709e+09
+       ts_It                        (dim0) float64 3kB 1.715e+09 ... 1.715e+09
+       It                           (dim0) float64 3kB 0.0108 0.01065 ... 0.004626
+       dwti_dwell_time              (dim0) float64 3kB 1.0 1.0 1.0 ... 1.0 1.0 1.0
+       ...                           ...
+       7-element SDD_channel02_xrf  (time, bin_count) float64 11MB 14.02 ... 0.0
+       7-element SDD_channel03_xrf  (time, bin_count) float64 11MB 21.03 ... 0.0
+       7-element SDD_channel04_xrf  (time, bin_count) float64 11MB 27.04 ... 0.0
+       7-element SDD_channel05_xrf  (time, bin_count) float64 11MB 13.02 ... 0.0
+       7-element SDD_channel06_xrf  (time, bin_count) float64 11MB 8.015 ... 0.0
+       7-element SDD_channel07_xrf  (time, bin_count) float64 11MB 17.03 ... 3.006
+   
+
+You can extract individual parts of the measurement like so:
 
 .. code-block:: python
 
    import matplotlib.pyplot as plt
    uid = '5b3b526c-f3d4-4bac-86a5-394835fe06a7'
-   dataset = client[uid]['primary']['data']
-   energy = dataset['dcm_energy']
-   i0 = dataset['I0']
-   ifluo = (dataset['Hf1'] + dataset['Hf2'] + dataset['Hf3'] +
-            dataset['Hf4'] + dataset['Hf5'] + dataset['Hf6'] + dataset['Hf7'])
+   dataset = client[uid]['primary']
+   dataset['Hf2'].read()
+
+That will return a numpy array containing the signal from the second
+fluorescence detector channel.
+
+So |mu|\ (E) data can be plotted like so:
+
+.. code-block:: python
+
+   import matplotlib.pyplot as plt
+   uid = '5b3b526c-f3d4-4bac-86a5-394835fe06a7'
+   dataset = client[uid]['primary']
+   energy = dataset['dcm_energy'].read()
+   i0 = dataset['I0'].read()
+   ifluo = (dataset['Hf1'].read() + dataset['Hf2'].read() + 
+            dataset['Hf3'].read() + dataset['Hf4'].read() + 
+            dataset['Hf5'].read() + dataset['Hf6'].read() + 
+            dataset['Hf7'].read())
    plt.plot(energy, ifluo/i0)
 
 
@@ -497,6 +529,7 @@ Searching for data
    #. Need an example of searching for a specific GUP or SAF to
       get data from a specific experiment.
 
+   #. https://blueskyproject.io/tiled/reference/queries.html
 
 
 Using Jupyter
