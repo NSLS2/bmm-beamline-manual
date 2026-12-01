@@ -2,40 +2,49 @@ name: Sphinx docs to gh-pages
 
 on:
   push:
+    branches: [master]
+  pull_request:
+    branches: [master]
   workflow_dispatch:
-    branches:
-      - master
-  # pull_request:
-  #   types: [closed]
-  #   branches:
-  #     - master
+    inputs:
+      publish:
+        description: Publish to gh-pages (master only)
+        type: boolean
+        default: false
 
-# workflow_dispatch:        # Un comment line if you also want to trigger action manually
-# permissions:
-#   contents: write
+permissions:
+  contents: write # The publishing action pushes the gh-pages branch.
+
+concurrency:
+  group: docs-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   sphinx_docs_to_gh-pages:
-    if: github.event_name == 'push' || github.event.pull_request.merged == true
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     name: Sphinx docs to gh-pages
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
-      - name: Make conda environment
-        uses: conda-incubator/setup-miniconda@9f54435e0e72c53962ee863144e47a4b094bfd35 # v2
+          fetch-depth: 0 # Required by the publishing action's git subtree split.
+      - name: Set up Pixi
+        uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
         with:
-          python-version: 3.9  # Python version to build the html sphinx documentation
-          environment-file: devtools/conda-envs/docs_env.yaml  # Path to the documentation conda environment
-          auto-update-conda: false
-          auto-activate-base: false
-          show-channel-urls: true
-      - name: Running the Sphinx to gh-pages Action
-        uses: uibcdf/action-sphinx-docs-to-gh-pages@e8f97e2f34d18fd153f5dc5b1df755d07207d5ee # v1.1.0
+          pixi-version: v0.85.0
+          locked: true
+          activate-environment: true # Also exposes Sphinx to the composite action.
+      - name: Build documentation
+        # Validate before the publishing action makes any Git changes. Its own
+        # build is incremental against this output.
+        run: pixi run --locked docs
+      - name: Publish documentation
+        if: >-
+          ${{ !env.ACT && github.ref == 'refs/heads/master' &&
+              (github.event_name == 'push' ||
+               (github.event_name == 'workflow_dispatch' && inputs.publish)) }}
+        uses: uibcdf/action-sphinx-docs-to-gh-pages@dc3020b423e451c0edbe05ca4ff85b8ae507819f # v3.0.0
         with:
-          branch: master
+          branch: '' # Publish the checked-out commit, not a newer branch tip.
           dir_docs: docs
-          sphinxapiopts: '--separate -o . ../'
-          sphinxapiexclude: '../*setup* ../*.ipynb'
-          sphinxopts: ''
+          sphinx-apidoc: 'false' # This manual has no generated Python API reference.
