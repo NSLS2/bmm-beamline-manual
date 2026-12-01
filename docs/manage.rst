@@ -585,7 +585,7 @@ MCS8 Connector
 ~~~~~~~~~~~~~~
 
 The disable plug on the back of the MCS8 controllers is a Binder RS
-connector, part number 468-885. `Here's a vendor example
+connector, part number 468-885. `Here's a vendor
 example. <https://uk.rs-online.com/web/p/industrial-automation-circular-connectors/0468885/?sra=pstk>`__
 (Accessed July 2025)
 
@@ -601,10 +601,162 @@ to the alignment groove.
 Tutorial for how to put together the Binder connectors: :download:`PDF <_static/Binder-instructions.pdf>`
 
 
+
+
+Calibrate the mono
+------------------
+
+The typical calibration procedure involves measuring the angular
+position of the Bragg axis for the edge energies of 10 metals: Fe, Co,
+Ni, Cu, Zn, Pt, Au, Pb, Nb, and Mo.  
+
+The tabulated values of edge energies from Table 1 in `Kraft, et
+al. <https://doi.org/10.1063/1.1146657>`__ are used in the
+calibration.
+
+
+#. Be sure that all 10 of these elements are actually mounted on the
+   reference wheel and configured in the ``xafs_ref.mapping`` dict.
+   (They should be.  It would be very unusual for any of these foils
+   to have been removed from the reference wheel.)
+
+#. Run the command 
+
+   .. code-block:: python
+
+      RE(calibrate(mono='111'))
+
+   Use the ``mono='311'`` argument for the Si(311) monochromator.
+   This will, in sequence, move to each edge and measure a XANES scan
+   over a wide enough range that it should cover the edge (unless the
+   mono is currently calibrated VERY wrongly).  This will write a file
+   called :file:`edges111.ini` (or :file:`edges3111.ini`).  Each XANES
+   scan uses the file
+   :file:`/home/xf06bm/Data/Staff/mono_calibration/cal.ini` as the INI
+   file.  Edge appropriate command line parameters will be added by
+   the ``calibrate()`` plan.
+
+#. Examine the data in |athena|. Make sure E\ :sub:`0` is selected
+   correctly for all 10 edges. Copy those values into the first column
+   of :file:`edges111.ini` (or :file:`edges311.ini`). 
+
+   .. attention::
+
+      It is no longer necessary to compute the angular positions of
+      the monochromator.  Those will be computed from the edge energy
+      values you edited into the INI file by hand.
+
+   .. todo::
+
+      Implement on-the-fly determination of E\ :sub:`0` to obviate the
+      step of editing the INI file.  Pb is tricky.  Nb and Mo are kind
+      of tricky.
+
+
+   .. 
+     Compute the
+     angular positions using
+     .. code-block:: python
+	dcm.e2a(<energy values>)
+     and copy those numbers into the :file:`edgeH11.ini` file.
+
+#. Run the command
+
+   .. code-block:: python
+
+      calibrate_mono(mono='111')
+
+   (or use the ``'311'`` argument).  This will show the fitting
+   results and plot the best fit.  It will also print in a text box
+   instructions for modifying the :file:`BMM/dcm-parameters.py` file
+   to use the new calibration values.
+
+   .. _fig-calibrate:
+   .. figure:: _images/software/Calibration_111.png
+      :target: _images/Calibration_111.png
+      :width: 70%
+      :align: center
+
+      Example calibration curve
+   
+
+#. Edit :file:`BMM/dcm-parameters.py` as indicated.
+
+#. Do 
+
+   .. code-block:: python
+
+      calibrate_pitch(mono='111')
+
+   This performs a simple linear fit to the rocking curve peak
+   positions for ``dcm_pitch`` found at each edge.  Use the fitted
+   slope and offset to modify ``approximate_pitch`` in
+   :file:`BMM/functions.py`.
+
+#. Finally do
+
+   .. code-block:: python
+
+      %run -i 'home/xf06bm/.ipython/profile_collection/startup/BMM/dcm-parameters.py'
+
+   then do
+
+   .. code-block:: python
+
+      dcm.set_crystal()
+
+   Or simply restart |bsui|, which is usually the simpler solution.
+
+
+The mono should now be correctly calibrated using the new calibration
+parameters.
+
+
+
+
+Manage Silicon Drift Detectors
+------------------------------
+
+The assumption in the data acquisition system is that one of the three
+silicon drift detectors will be the primary detector in an experiment.
+At the |bsui| command line (or in |qs|) the ``xs`` symbol should
+point at the correct detector.  Also, a parameter is set in Redis
+allowing other processes (such as the Kafka plotting agent) to know
+which detector to be paying attention to.
+
+
+.. code-block:: python
+
+   xs = xspress3_set_detector(7)
+
+where the argument to ``xspress3_set_detector`` is 1, 4, 5, or 7.
+Since October 2024, use of the 7-element detector is the default.
+However, the 7-element detector is out for repair as of November 2026.
+
+This sets ``xs`` to the selected detector object |nd| ``xs1``,
+``xs4``, ``xs5``, or ``xs7``.  
+
+Also set is the Redis parameter ``BMM:xspress3``, which is set to 1,
+4, 5, or 7 (and represented as a b-string).
+
+.. code-block:: python
+
+   n_elements = int(rkvs.get('BMM:xspress3'))
+
+.. note:: The "5-element" detector is a 4-element detector with the
+	  1-element detector mounted on the side.  The 1-element,
+	  therefor, sees elastic and Compton scattering differently
+	  from the elements of the 4-element detector, but it is
+	  useful to have the additional ROI channel.
+
+
+
+
+
 .. _windows_vm:
 
-Windows VM and BioLogic
------------------------
+Using the Windows VM and the BioLogic
+-------------------------------------
 
 We use the `BioLogic EC_lab software
 <https://www.biologic.net/support-software/ec-lab-software/>`__ to run
@@ -737,227 +889,6 @@ By following this procedure, the electrochemistry data from EC-lab and
 mass spectrometry data from the Hiden will be available to the user in
 the :numref:`same manner as their XAS data (Section %s) <data>`.
 
-
-
-
-Calibrate the mono
-------------------
-
-The typical calibration procedure involves measuring the angular
-position of the Bragg axis for the edge energies of 10 metals: Fe, Co,
-Ni, Cu, Zn, Pt, Au, Pb, Nb, and Mo.  
-
-The tabulated values of edge energies from Table 1 in `Kraft, et
-al. <https://doi.org/10.1063/1.1146657>`__ are used in the
-calibration.
-
-
-#. Be sure that all 10 of these elements are actually mounted on the
-   reference wheel and configured in the ``xafs_ref.mapping`` dict.
-   (They should be.  It would be very unusual for any of these foils
-   to have been removed from the reference wheel.)
-
-#. Run the command 
-
-   .. code-block:: python
-
-      RE(calibrate(mono='111'))
-
-   Use the ``mono='311'`` argument for the Si(311) monochromator.
-   This will, in sequence, move to each edge and measure a XANES scan
-   over a wide enough range that it should cover the edge (unless the
-   mono is currently calibrated VERY wrongly).  This will write a file
-   called :file:`edges111.ini` (or :file:`edges3111.ini`).  Each XANES
-   scan uses the file
-   :file:`/home/xf06bm/Data/Staff/mono_calibration/cal.ini` as the INI
-   file.  Edge appropriate command line parameters will be added by
-   the ``calibrate()`` plan.
-
-#. Examine the data in |athena|. Make sure E\ :sub:`0` is selected
-   correctly for all 10 edges. Copy those values into the first column
-   of :file:`edges111.ini` (or :file:`edges311.ini`). 
-
-   .. attention::
-
-      It is no longer necessary to compute the angular positions of
-      the monochromator.  Those will be computed from the edge energy
-      values you edited into the INI file by hand.
-
-   .. todo::
-
-      Implement on-the-fly determination of E\ :sub:`0` to obviate the
-      step of editing the INI file.  Pb is tricky.  Nb and Mo are kind
-      of tricky.
-
-
-   .. 
-     Compute the
-     angular positions using
-     .. code-block:: python
-	dcm.e2a(<energy values>)
-     and copy those numbers into the :file:`edgeH11.ini` file.
-
-#. Run the command
-
-   .. code-block:: python
-
-      calibrate_mono(mono='111')
-
-   (or use the ``'311'`` argument).  This will show the fitting
-   results and plot the best fit.  It will also print in a text box
-   instructions for modifying the :file:`BMM/dcm-parameters.py` file
-   to use the new calibration values.
-
-   .. _fig-calibrate:
-   .. figure:: _images/software/Calibration_111.png
-      :target: _images/Calibration_111.png
-      :width: 70%
-      :align: center
-
-      Example calibration curve
-   
-
-#. Edit :file:`BMM/dcm-parameters.py` as indicated.
-
-#. Do 
-
-   .. code-block:: python
-
-      calibrate_pitch(mono='111')
-
-   This performs a simple linear fit to the rocking curve peak
-   positions for ``dcm_pitch`` found at each edge.  Use the fitted
-   slope and offset to modify ``approximate_pitch`` in
-   :file:`BMM/functions.py`.
-
-#. Finally do
-
-   .. code-block:: python
-
-      %run -i 'home/xf06bm/.ipython/profile_collection/startup/BMM/dcm-parameters.py'
-
-   then do
-
-   .. code-block:: python
-
-      dcm.set_crystal()
-
-   Or simply restart |bsui|, which is usually the simpler solution.
-
-
-The mono should now be correctly calibrated using the new calibration
-parameters.
-
-
-
-
-Manage Silicon Drift Detectors
-------------------------------
-
-The assumption in the data acquisition system is that one of the three
-silicon drift detectors will be the primary detector in an experiment.
-At the |bsui| command line (or in |qs|) the ``xs`` symbol should
-point at the correct detector.  Also, a parameter is set in Redis
-allowing other processes (such as the Kafka plotting agent) to know
-which detector to be paying attention to.
-
-
-.. code-block:: python
-
-   xs = xspress3_set_detector(7)
-
-where the argument to ``xspress3_set_detector`` is 1, 4, or 7.  Since
-October 2024, use of the seven element detector is the default.
-
-This sets ``xs`` to the selected detector object |nd| ``xs1``,
-``xs4``, or ``xs7``.  
-
-Also set is the Redis parameter ``BMM:xspress3``, which is set to 1,
-4, or 7 (and represented as a b-string).
-
-.. code-block:: python
-
-   n_elements = int(rkvs.get('BMM:xspress3'))
-
-Using Guacamole
----------------
-
-To connect to a beamline computer via Guacamole, point a web browser
-at https://remote.nsls2.bnl.gov. Authenticate with username, password,
-and DUO.  From the menu of options, select "BMM (06-BM)".  The main
-workstation for XAS experiments is "BMM Workstation 3".  Then select
-the display you want to look at.
-
-.. _fig-quac_options:
-.. figure:: _images/software/guac_options.png
-   :target: _images/guac_options.png
-   :width: 50%
-   :align: center
-
-   The Guacamole options menu
-
-
-The displays are numbered by this diagram showing the layout of the
-monitors at the beamline.  The |bsui| terminal window is usually on
-Display 1.  The web browser and spreadsheet are usually on Display 3.
-
-.. code-block:: text
-
-               +---------------+
-	       |               |
-	       |   Display 2   |
-	       |               |
-               +---------------+
-    +---------------+      +---------------+
-    |               |      |               |
-    |   Display 1   |      |   Display 3   |
-    |               |      |               |
-    +---------------+      +---------------+
-
-
-If you are BMM user and do not see the menu of options in
-:numref:`Figure %s <fig-quac_options>`, ask BMM staff to grant access.
-
-
-The main workstation for scattering experiments is workstation 2,
-which has four displays in a 2x2 grid.
-
-
-The Guacamole server
-~~~~~~~~~~~~~~~~~~~~
-
-If Guacamole is unresponsive when connecting to the URL above, try
-restarting the server.  On xf06bm-ws3, do
-
-.. code-block:: bash
-
-   dzdo systemctl restart x11vnc@0 x11vnc@1 x11vnc@2 x11vnc-all xrdp
-
-On xf06bm-ws2, do
-
-.. code-block:: bash
-
-   dzdo systemctl restart x11vnc@0 x11vnc@1 x11vnc@2 x11vnc@3 x11vnc-all xrdp
-
-
-This requires authentication with username, password, and DUO.  This
-restart can only be done by beamline or DSSI staff.
-
-This is also sometimes necessary after a reboot when Guacamole has
-connected with the workstation, but is showing a strange view of the
-monitors in the three displays.
-
-
-Granting and restricting access to the beamline machines via guacamole
-is done using the `Science Network User Tools <https://docs.nsls2.bnl.gov/docs/explanations/tools/remote/N2SNUserTools.html#listing-users-who-can-login-to-instruments>`__.
-
-+ List users: ``n2sn_list_users``
-+ Search users: ``n2sn_search_users --surname <name>``
-+ Add users: ``n2sn_add_user -l <username> USER,GUACCTRL``
-
-``n2sn_add_user`` can only be run by BMM or DSSI staff.
-
-See the link above for complete details.
 
 
 
@@ -1106,6 +1037,90 @@ The ``pos`` argument to the ``item_add`` method takes either
 which the plan will be pushed.
 
 
+Using Guacamole
+---------------
+
+To connect to a beamline computer via Guacamole, point a web browser
+at https://remote.nsls2.bnl.gov. Authenticate with username, password,
+and DUO.  From the menu of options, select "BMM (06-BM)".  The main
+workstation for XAS experiments is "BMM Workstation 3".  Then select
+the display you want to look at.
+
+.. _fig-quac_options:
+.. figure:: _images/software/guac_options.png
+   :target: _images/guac_options.png
+   :width: 50%
+   :align: center
+
+   The Guacamole options menu
+
+
+The displays are numbered by this diagram showing the layout of the
+monitors at the beamline.  The |bsui| terminal window is usually on
+Display 1.  The web browser and spreadsheet are usually on Display 3.
+
+.. code-block:: text
+
+               +---------------+
+	       |               |
+	       |   Display 2   |
+	       |               |
+               +---------------+
+    +---------------+      +---------------+
+    |               |      |               |
+    |   Display 1   |      |   Display 3   |
+    |               |      |               |
+    +---------------+      +---------------+
+
+
+If you are BMM user and do not see the menu of options in
+:numref:`Figure %s <fig-quac_options>`, ask BMM staff to grant access.
+
+
+The main workstation for scattering experiments is workstation 2,
+which has four displays in a 2x2 grid.
+
+
+The Guacamole server
+~~~~~~~~~~~~~~~~~~~~
+
+If Guacamole is unresponsive when connecting to the URL above, try
+restarting the server.  On xf06bm-ws3, do
+
+.. code-block:: bash
+
+   dzdo systemctl restart x11vnc@0 x11vnc@1 x11vnc@2 x11vnc-all xrdp
+
+On xf06bm-ws2, do
+
+.. code-block:: bash
+
+   dzdo systemctl restart x11vnc@0 x11vnc@1 x11vnc@2 x11vnc@3 x11vnc-all xrdp
+
+
+This requires authentication with username, password, and DUO.  This
+restart can only be done by beamline or DSSI staff.
+
+This is also sometimes necessary after a reboot when Guacamole has
+connected with the workstation, but is showing a strange view of the
+monitors in the three displays.
+
+
+Granting and restricting access to the beamline machines via guacamole
+is done using the `Science Network User Tools <https://docs.nsls2.bnl.gov/docs/explanations/tools/remote/N2SNUserTools.html#listing-users-who-can-login-to-instruments>`__.
+
++ List users: ``n2sn_list_users``
++ Search users: ``n2sn_search_users --surname <name>``
++ Add users: ``n2sn_add_user -l <username> USER,GUACCTRL``
+
+``n2sn_add_user`` can only be run by BMM or DSSI staff.
+
+See the link above for complete details.
+
+
+
+
+
 Using Zoom
 ----------
 
@@ -1216,3 +1231,82 @@ These instructions fix the most common audio problems.  If things
 still aren't working, then Bruce will have to take a deeper dive the
 next time he is physically present at the beamline.  :numref:`Figure
 %s <fig-zoom_hardware>`.
+
+
+Using Slack
+-----------
+
+The messaging app Slack is used extensively at BMM.  For every
+proposal, two Slack channels are created, as shown in :numref:`Figure
+%s <fig-slack_channels>`.  One channel takes the proposal number as
+its name.  In :numref:`Figure %s <fig-slack_channels>`, this is
+``pass-320205``.  This is the channel for human-to-human
+communication |nd| it's a good way for the users to communicate with
+beamline staff.
+
+.. _fig-slack_channels:
+.. figure:: _images/slack/slack_channels.png
+   :target: _images/slack_channels.png
+   :width: 70%
+   :align: center
+
+   The Slack app showing the beamline Salck channel.
+
+The channel shown in :numref:`Figure %s <fig-slack_channels>` |nd|
+``pass-320205-bmm`` |nd| is the channel for automated messaging from
+the data acquisition software.  As you can see, the beamline posts
+messages about what experiment is being run.  Once the measurement on
+a sample is finished, plots of the data are posted.
+
+The beamline messaging channel is very useful for keeping track of
+what is happening at the beamline while away from the beamline.  Being
+able to see progress on Slack makes it much easier to leave the
+beamline for meals, sleep, and other reasons.
+
+Additionally, messages about beam dumps, beam recovery, and other
+accelerator issues will be posted on the beamline channel.
+
+All that is required for using these Slack channels is to authenticate
+yourself with Slack using the same username, password, and DUO
+two-factor authentication that you use for connecting to Corus,
+unlocking the beamline screens, and accessing your data.
+
+If you are a returning user, it is likely that you were added to the
+two channels automatically.  If you are a new user, you will need to
+be added to the channels by beamline staff.
+
+In either case, you will need to authenticate yourself with Slack.
+Point a web browser on your laptop or phone at http://nsls2.slack.com.
+You will be presented with a login screen like the one shown in 
+:numref:`Figure %s <fig-entraid>`.
+
+.. _fig-entraid:
+.. figure:: _images/slack/entraid.png
+   :target: _images/entraid.png
+   :width: 70%
+   :align: center
+
+   The Slack login screen.
+
+Click on the green "Sign in with BNL EntraID" button.  You will be
+prompted for your BNL email address and password.  Note, this is
+asking for your `BNL` email address, not your email address at your
+home institution |nd| so something like ``qsmith@bnl.gov`` rather than
+``quintin.smith@university.edu``.  Once you enter your password, check
+your phone for a DUO push.
+
+If this is your first time authenticating in this way, you may have to
+go through the email/password/DUO cycle a second time.  Be patient.
+There will be a few buttons to push along the way.
+
+Once you have authenticated yourself, you should be able to open Slack
+|nd| either in the browser or in the app |nd| and see the two beamline
+channels that you have been invited to.
+
+.. admonition:: Please note
+   :class: warning
+
+   Use the ``pass-123456`` channel for communicating with
+   beamline staff.  The ``pass-123456-bmm`` channel get dozens
+   of automated messages each hour.  If you post a message to
+   beamline staff in that channel, it will likely not be seen.
