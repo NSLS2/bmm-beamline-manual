@@ -409,8 +409,8 @@ BMM specifically request the large beam for their experiments.  With
 the focusing mirror in place, that large swath is reduced to a spot of
 about 300 |mu| m by 250 |mu| m.
 
-Acknowledgements
-----------------
+Acknowledgments
+---------------
 
 Pride of place goes to the late Jimmy Biancarosa, Don Abel, and Matt
 Shaw, the excellent technicians who helped build BMM and outfit it
@@ -419,14 +419,14 @@ without them.
 
 BMM's `Bluesky <https://blueskyproject.io/>`__ profile was mostly
 written by Bruce.  But this would not have happened without the help
-of several members of NSLS-II's DSSI program.  In particular, I want
-to thank Dan Allan, Tom Caswell, Josh Lynch, Jakub Wlodek, Max
-Rakitin, Roman Chermikov, AJ Sliger, Jun Ma, John Sinsheimer, Dmitri
-Gavrilov, Stuart Campbell, Abby Giles, Garrett Bishof, Nate Maytan,
-Matt Snyder, and Oksana Ivashkevych.
+of many members of NSLS-II's DSSI program.  In particular, I want to
+thank Dan Allan, Tom Caswell, Josh Lynch, Jakub Wlodek, Max Rakitin,
+Roman Chermikov, Kari Berry, AJ Sliger, Jun Ma, John Sinsheimer,
+Dmitri Gavrilov, Stuart Campbell, Abby Giles, Garrett Bishof, Nate
+Maytan, Matt Snyder, and Oksana Ivashkevych.
 
-Thanks to every BMM user |nd| being a BMM user means being a beta tester
-for the beamline software!
+Thanks to every BMM user |nd| being a BMM user means being a beta
+tester for the beamline software!
 
 BMM makes use of `lots of great python tools
 <https://speakerdeck.com/jakevdp/the-unexpected-effectiveness-of-python-in-science?slide=52>`__.
@@ -459,7 +459,7 @@ A note about copyright
 
 This document and `the BlueSky data collection profile
 <https://github.com/NSLS2/bmm-profile-collection>`__ it covers was
-developed primarily by a NIST employee. Pursuant to title 17 United
+developed primarily by a NIST employee.  Pursuant to title 17 United
 States Code Section 105, works of NIST employees are not subject to
 copyright protection in the United States.  Thus this repository may
 not be licensed under the same terms as Bluesky itself or its
