@@ -104,6 +104,7 @@ below Ti |nd| for example, Sc K edge or Te L3 edge |nd| helium is
 added to the ion chambers.
 
 
+.. _fluo_detectors:
 
 Fluorescence detectors
 ----------------------
