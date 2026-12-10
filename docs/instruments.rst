@@ -290,18 +290,19 @@ from a glove box during sample preparation.
 
    .. image:: _images/instrumentation/halfwheel.jpg
 
-   (Left) A single-ring sample wheel with 24 sample positions.
-   (Center) Double-ring sample wheels with 48 sample positions.  For
-   both styles, there are options with 13mm x 3 mm slots or 13mm
+   (Left) A single-ring sample wheel with 24 sample positions.  These
+   are obsolete, all new sample wheels are cut in the double-ring
+   configuration. (Center) Double-ring sample wheels with 48 sample
+   positions.  There are options with 13mm x 3 mm slots or 13mm
    diameter holes. (Right) A half wheel suitable for loading in a
    glove box.
 
 
 
-We consider these *ex situ* holders to be consumable items.  We will
-happily mail several of them to you prior to your experiment so that
-you can arrive with samples pre-mounted and ready to be measured.  You
-may keep the sample holders to use again the next time you visit BMM.
+These *ex situ* holders are consumable items.  We will happily mail
+several of them to you prior to your experiment so that you can arrive
+with samples pre-mounted and ready to be measured.  You may keep the
+sample holders to use again the next time you visit BMM.
 
 
 .. _electrochemisty:

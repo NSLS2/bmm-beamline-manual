@@ -31,11 +31,16 @@ Downloading data
 SFTP Client
 ~~~~~~~~~~~
 
-You will need an sftp client.  
+You will need an **sftp client**.  Web browsers are not normally equipped
+to navigate sftp sites.
 
 + **Cross-platform:** `FileZilla <https://filezilla-project.org/>`__.
   This is a free program available for Windows, Apple, and Linux.  The
   explanation below will be made using FileZilla.
+
+  There are web browser plugins that can navigate sftp sites.  Try
+  doing a google search for "sftp browser plugin".  All the standard
+  caveats about trust apply for these or any browser plugins.
 
 + **Windows users:** A popular option is `WinSCP
   <https://winscp.net/eng/index.php>`__. Be careful at the WinSCP
@@ -43,9 +48,15 @@ You will need an sftp client.
   other software packages.  Be careful to click on the link to the
   WinSCP package.
 
+  There are other options.  Try doing a google search for "sftp
+  clients for Windows".
+
 + **Mac users:** Other options are `Termius
   <https://termius.com/download/macos>`__
   and `Flow <http://fivedetails.com/flow/>`__.
+
+  There are other options.  Try doing a google search for "sftp
+  clients for Mac".
 
 + **Linux users:** Your desktop file manager likely has an sftp client
   built in.  Try typing
@@ -53,12 +64,14 @@ You will need an sftp client.
   manager or create a new network drive using ``ssh`` and
   ``sftp.nsls2.bnl.gov``.
 
-  `sshfs <https://github.com/libfuse/sshfs>`__ is an
-  excellent solution.  ``sshfs`` allows you to easily
-  mount the remote sftp site to a local mount point,
-  allowing you to browse the remote site as if it were a
-  local folder.  For example, I do the following to mount
-  the data folder locally on my laptop:
+  There are lots of good sftp options for Linux supporting many
+  different kinds of workflow.  FileZilla is fine, there are multiple
+  GUI and command line solutions available.
+
+  `sshfs <https://github.com/libfuse/sshfs>`__ is an excellent
+  solution.  ``sshfs`` allows you to easily mount the remote sftp site
+  to a local mount point, allowing you to browse the remote site as if
+  it were a local folder.  Here are the commands:
 
   .. code-block:: bash
 		  

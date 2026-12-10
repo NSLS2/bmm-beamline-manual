@@ -177,13 +177,15 @@ the state of the beamline.
 Slack and Data Access
 ~~~~~~~~~~~~~~~~~~~~~
 
-At the beginning of your experiment, you will be invited to the BMM
-Slack workspace.  There you can follow along with the progress of the
-experiment in the ``#pass-123456-bmm channel``, where ``123456`` will
-be the proposal number of your experiment.
+At the beginning of your experiment, you will be invited to the NSLS2
+Slack [#f1]_ workspace.  There you can follow along with the progress
+of the experiment in the ``#pass-123456-bmm`` channel, where
+``123456`` will be the proposal number of your experiment.
 
 There is also a channel called ``#pass-123456`` which is for use as a
 discussion channel.
+
+See :numref:`Section %s <using_slack>` for more details.
 
 Throughout the course of the experiment, messages and figures will be
 automatically posted to that channel.  This allows someone to keep
@@ -412,16 +414,16 @@ about 300 |mu| m by 250 |mu| m.
 Acknowledgments
 ---------------
 
-Pride of place goes to the late Jimmy Biancarosa, Don Abel, and Matt
-Shaw, the excellent technicians who helped build BMM and outfit it
-with kit that works.  Truly nothing would have ever happened at BMM
-without them.
+Pride of place goes to Don Abel and Matt Shaw and to the late Jimmy
+Biancarosa. They are the excellent technicians who helped build BMM
+and outfit it with kit that works.  Truly nothing would have ever
+happened at BMM without them.
 
 BMM's `Bluesky <https://blueskyproject.io/>`__ profile was mostly
 written by Bruce.  But this would not have happened without the help
 of many members of NSLS-II's DSSI program.  In particular, I want to
 thank Dan Allan, Tom Caswell, Josh Lynch, Jakub Wlodek, Max Rakitin,
-Roman Chermikov, Kari Berry, AJ Sliger, Jun Ma, John Sinsheimer,
+Roman Chernikov, Kari Berry, AJ Sliger, Jun Ma, John Sinsheimer,
 Dmitri Gavrilov, Stuart Campbell, Abby Giles, Garrett Bishof, Nate
 Maytan, Matt Snyder, and Oksana Ivashkevych.
 
@@ -444,12 +446,11 @@ from the `The Executable Book Project
 using the ``appendix.py`` extension from
 https://github.com/heig-tin-info/handout.
 
-This manual uses a GitHub action to build and deploy `(see details
-here)
-<https://github.com/marketplace/actions/sphinx-docs-to-github-pages>`__
-this document whenever a ``git push`` happens.  We are grateful to the
-`UIBCDF <https://github.com/uibcdf/action-sphinx-docs-to-gh-pages>`__
-developers, whose continuous deployment tooling drives this document..
+Automated building of this manual is accomplished using a pixi-based
+CI workflow contributed by `Kari Barry
+<https://www.bnl.gov/staff/kbarry>`__ which converts the `Sphinx
+<https://www.sphinx-doc.org/en/master/index.html>`__ document to
+GitHub pages.
 
 
 
@@ -468,3 +469,10 @@ documentation.
 See the `LICENSE file
 <https://github.com/NSLS2/bmm-profile-collection/blob/main/LICENSE>`__
 for details.
+
+
+.. rubric:: Footnotes
+
+.. [#f1] Any mentions of commercial software or hardware products
+         within this manual are for information only; they do not
+         imply recommendation or endorsement by NIST.
