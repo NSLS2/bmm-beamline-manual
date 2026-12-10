@@ -1233,6 +1233,8 @@ next time he is physically present at the beamline.  :numref:`Figure
 %s <fig-zoom_hardware>`.
 
 
+.. _using_slack:
+
 Using Slack
 -----------
 
