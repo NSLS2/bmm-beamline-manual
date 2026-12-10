@@ -21,17 +21,17 @@ Beamline automation
 BMM currently supports six categories of spreadsheet-based automation:
 
 #. Sample wheels (|download| `spreadsheet
-   <https://github.com/NSLS2/bmm-profile-collection/blob/main/startup/xlsx/wheel.xlsx>`__)
+   <https://github.com/NSLS2/bmm-profile-collection/raw/refs/heads/main/startup/xlsx/wheel.xlsx>`__)
 #. Linkam stage temperature control (|download| `spreadsheet
-   <https://github.com/NSLS2/bmm-profile-collection/blob/main/startup/xlsx/linkam.xlsx>`__)
+   <https://github.com/NSLS2/bmm-profile-collection/raw/refs/heads/main/startup/xlsx/linkam.xlsx>`__)
 #. LakeShore 331 controller for Displex cryostat (|download| `spreadsheet
-   <https://github.com/NSLS2/bmm-profile-collection/blob/main/startup/xlsx/lakeshore.xlsx>`__)
+   <https://github.com/NSLS2/bmm-profile-collection/raw/refs/heads/main/startup/xlsx/lakeshore.xlsx>`__)
 #. Glancing angle stage (|download| `spreadsheet
-   <https://github.com/NSLS2/bmm-profile-collection/blob/main/startup/xlsx/glancing_angle.xlsx>`__)
+   <https://github.com/NSLS2/bmm-profile-collection/raw/refs/heads/main/startup/xlsx/glancing_angle.xlsx>`__)
 #. Generic motor grids (|download| `spreadsheet
-   <https://github.com/NSLS2/bmm-profile-collection/blob/main/startup/xlsx/grid.xlsx>`__)
+   <https://github.com/NSLS2/bmm-profile-collection/raw/refs/heads/main/startup/xlsx/grid.xlsx>`__)
 #. Resonant relfectivity (|download| `spreadsheet
-   <https://github.com/NSLS2/bmm-profile-collection/blob/main/startup/xlsx/reflectivity.xlsx>`__)
+   <https://github.com/NSLS2/bmm-profile-collection/raw/refs/heads/main/startup/xlsx/reflectivity.xlsx>`__)
    (This is a work in progress.)
 
 The latest spreadsheets for each of these can always be found at
