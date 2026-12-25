@@ -74,3 +74,6 @@
 
 .. |half| unicode:: U+00BD .. Vulgar Fraction One Half
 .. |quarter| unicode:: U+00BC .. Vulgar Fraction One Quarter
+
+.. |silcrow| unicode:: U+00A7 .. SECTION SIGN
+.. |uscrule|  replace:: 17USC\ |silcrow|\ 105
