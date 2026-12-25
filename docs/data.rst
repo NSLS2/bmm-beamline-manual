@@ -659,3 +659,52 @@ Xspress3 at each point in an XAFS scan are written to the
    The Ophyd objects interacting with these instruments are often
    configured to use the dated folders automatically.
 
+
+What do you do with XAS data once it's downloaded?
+--------------------------------------------------
+
+If this is your first time doing an XAS experiment, you probably need
+some hints about what to do with the XAS data yo just collected.  Here
+are some links to get you started:
+
+
+* `Athena <https://bruceravel.github.io/demeter/>`__ is widely used
+  software that Bruce wrote.  Athena uses Ifeffit, old software which
+  has since been replaced and improved upon by ...
+
+* `Larch <https://xraypy.github.io/xraylarch>`__ is more modern
+  software, more featureful, and actively developed
+
+* Useful tutorials and other information can be found in the `tutorial
+  section <https://xafs.xrayabsorption.org/tutorials.html>`__ of the
+  X-ray Absorption Society webpage
+
+* Here are `lecture notes
+  <https://nsls2.github.io/spectroscopy-xas-workshops/>`__ from the
+  current series of XAFS Schools at NSLS-II
+
+* `EXAFS for Everyone
+  <https://www.amazon.com/XAFS-Everyone-Scott-Calvin/dp/0367345676>`__
+  is an excellent XAFS text book written by Scott Calvin [#f1]_
+  
+* `Introduction to XAFS
+  <https://www.amazon.com/Introduction-XAFS-Practical-Absorption-Spectroscopy/dp/052176775X>`__
+  by Grant Bunker is also highly recommended [#f1]_
+
+* Here are `videos of a series of lectures
+  <https://www.diamond.ac.uk/Instruments/Spectroscopy/Techniques/XAS.html>`__
+  Bruce gave a long time ago at the Diamond Light Source.  While
+  rather old, these videos remains relevant
+  
+* A series of videos by Matt Newville, main author of Larch, about
+  `using Larch for XAFS analysis
+  <https://www.youtube.com/watch?v=UKudem0nH_U&list=PLgNIl_xwV_vK4V6CmrsEsahNCAsjt8_Be>`__
+  
+
+
+
+.. rubric:: Footnotes
+
+.. [#f1] This is a non-affiliated Amazon link, offered for clarity.
+	 This is not an endorsement of Amazon.  Scott's book is also
+	 available from other booksellers.

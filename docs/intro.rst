@@ -7,6 +7,7 @@
 
    See the LICENSE file for details.
 
+
 .. _intro:
 
 Introduction to BMM
@@ -446,11 +447,11 @@ from the `The Executable Book Project
 using the ``appendix.py`` extension from
 https://github.com/heig-tin-info/handout.
 
-Automated building of this manual is accomplished using a pixi-based
-CI workflow contributed by `Kari Barry
-<https://www.bnl.gov/staff/kbarry>`__ which converts the `Sphinx
-<https://www.sphinx-doc.org/en/master/index.html>`__ document to
-GitHub pages.
+Automated building of this manual is accomplished using a `pixi
+<https://pixi.prefix.dev/latest/>`__-based CI workflow contributed by
+`Kari Barry <https://www.bnl.gov/staff/kbarry>`__ which converts the
+`Sphinx <https://www.sphinx-doc.org/en/master/index.html>`__ document
+to GitHub pages.
 
 
 
@@ -458,13 +459,13 @@ GitHub pages.
 A note about copyright
 ----------------------
 
-This document and `the BlueSky data collection profile
-<https://github.com/NSLS2/bmm-profile-collection>`__ it covers was
-developed primarily by a NIST employee.  Pursuant to title 17 United
-States Code Section 105, works of NIST employees are not subject to
-copyright protection in the United States.  Thus this repository may
-not be licensed under the same terms as Bluesky itself or its
-documentation.
+Both this document and `the BlueSky data collection profile
+<https://github.com/NSLS2/bmm-profile-collection>`__ it covers were
+developed primarily by a NIST employee.  Pursuant to `title 17 United
+States Code Section 105 <https://uscode.house.gov/us/usc/t17/s105/>`__
+(|uscrule|), works of NIST employees are not subject to copyright
+protection in the United States.  Thus this repository may not be
+licensed under the same terms as Bluesky itself or its documentation.
 
 See the `LICENSE file
 <https://github.com/NSLS2/bmm-profile-collection/blob/main/LICENSE>`__
@@ -473,6 +474,7 @@ for details.
 
 .. rubric:: Footnotes
 
-.. [#f1] Any mentions of commercial software or hardware products
-         within this manual are for information only; they do not
-         imply recommendation or endorsement by NIST.
+.. [#f1] Any mentions of websites or of commercial software or
+         hardware products within this manual are for information
+         only; they do not imply recommendation or endorsement by
+         NIST.
