@@ -418,11 +418,18 @@ Accessing data via Tiled
 ------------------------
 
 First off, here is the `Tiled documentation
-<https://blueskyproject.io/tiled/index.html>`__ .
+<https://blueskyproject.io/tiled/index.html>`__.
 
 To start, you must first `install Tiled
 <https://blueskyproject.io/tiled/tutorials/installation.html>`__ on
-your computer:
+your computer
+
+Here at NSLS-II, we use `pixi <https://pixi.prefix.dev/latest/>`__ to
+manage python library installation.  As an example, here is the
+`pixi.toml file from BBM's profile
+<https://github.com/NSLS2/bmm-profile-collection/blob/main/pixi.toml>`__.
+
+Here are instruction for using pip:
 
 .. code-block:: shell
 
@@ -434,7 +441,8 @@ To upgrade from an earlier version of Tiled:
 
    python3 -m pip install --upgrade "tiled[all]"
 
-In a python program, jupyter notebook, or ipython session, do this:
+Once Tiled is installed, in a python program, jupyter notebook, or
+ipython session, do this:
 
 .. code-block:: python
 
@@ -554,18 +562,18 @@ Why is data security important?
 -------------------------------
 
 For those who have been coming to NSLS-II over the last decade, this
-new emphasis on data security might be a bit surprising.  In short,
-the new data security model is consistent with Department of Energy
-data policies.
+emphasis on data security might be a bit surprising.  In short, the
+data security model is consistent with Department of Energy data
+policies.
 
-Recently, there were a pair of incidents involving accidental leaks of
-sensitive synchrotron data to unauthorized parties.  This sort of
-violation of DOE policy can have an impact on the authorization to
-operate NSLS-II as a user facility.  Safe operations of the facility
-includes data security.
+A while back, there were a pair of incidents involving accidental
+leaks of sensitive synchrotron data to unauthorized parties.  This
+sort of violation of DOE policy can have an impact on the
+authorization to operate NSLS-II as a user facility.  Safe operations
+of the facility includes data security.
 
 As a result, our Data Science and Systems Integration team at NSLS-II
-has been begun moving the beamlines to a data acquisition model that
+has been moving the beamlines to a data acquisition model that
 includes sound data security practices.  BMM volunteered to be an
 early adopter of the new data security practices.  We now provide an
 excellent user experience at BMM that also includes secure data
@@ -576,7 +584,7 @@ Map of the data server
 ----------------------
 
 Each beamline has a storage location.  In the case of BMM, the data
-are at ``/nsls2/data/bmm/proposals``.  As show in the right of
+are at ``/nsls2/data/bmm/proposals``.  As shown in the right of
 :numref:`Figure %s <datastorage>`, the proposals folder has
 folders for each cycle.  In each cycle folder, there are folders for
 the experiments in that cycle.
@@ -629,11 +637,11 @@ permissions in the assets folder and all its subfolders are such that
 users and beamline staff can read files, but cannot write, modify, or
 delete files.
 
-In the asstes folder, there is one folder for each instrument at the
+In the assets folder, there is one folder for each instrument at the
 beamline.  Each instrument is configured to write its data into its
 assets folder.  Because this is raw, unprocessed, uninterpreted data,
-it is considered a sort of ground truth of the measurement.  That is
-the reason for the restrictive permissions on the assets folder.  Any
+it is considered the ground truth of the measurement.  That is the
+reason for the restrictive permissions on the assets folder.  Any
 interpretation of assets data by the user should be written elsewhere
 in the experiments folder.
 
@@ -664,8 +672,8 @@ What do you do with XAS data once it's downloaded?
 --------------------------------------------------
 
 If this is your first time doing an XAS experiment, you probably need
-some hints about what to do with the XAS data yo just collected.  Here
-are some links to get you started:
+some hints about what to do with the XAS data you just collected.
+Here are some links to get you started:
 
 
 * `Athena <https://bruceravel.github.io/demeter/>`__ is widely used
@@ -706,5 +714,5 @@ are some links to get you started:
 .. rubric:: Footnotes
 
 .. [#f1] This is a non-affiliated Amazon link, offered for clarity.
-	 This is not an endorsement of Amazon.  Scott's book is also
+	 This is not an endorsement of Amazon.  Both books are
 	 available from other booksellers.

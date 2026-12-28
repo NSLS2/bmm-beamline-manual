@@ -54,17 +54,18 @@ flag1            front end flag (not in use)
 I400             FMBO electrometer on DM3
 lakeshore331     Temperature controller used with Displex
 linkam3          Linkam stage
-MC02             Motor controller 2 (DCM)
-MC03             Motor controller 2 (slits2, DM2)
-MC04             Motor controller 2 (M2)
-MC05             Motor controller 2 (M3)
-MC06             Motor controller 2 (slits3, DM3)
-MC07             Motor controller 2 (XAS stages)
-MC08             Motor controller 2 (XAS stages)
-MC09             Motor controller 2 (XAS stages)
-MC11             Motor controller 2 (goniometer motors)
-MC12             Motor controller 2 (goniometer motors)
-MC13             Motor controller 2 (goniometer motors)
+MC02             Motor controller 2 (DCM |nd| MCS8)
+MC03             Motor controller 3 (slits2, DM2 |nd| MCS8)
+MC04             Motor controller 4 (M2 |nd| MCS8)
+MC05             Motor controller 5 (M3 |nd| MCS8)
+MC06             Motor controller 6 (slits3, DM3 |nd| MCS8)
+MC07             Motor controller 7 (XAS stages)
+MC08             Motor controller 8 (XAS stages)
+MC09             Motor controller 9 (XAS stages)
+MC11             Motor controller 11 (goniometer motors)
+MC12             Motor controller 12 (goniometer motors)
+MC13             Motor controller 13 (goniometer motors)
+MC14             Motor controller 14 (unused, future goniometer motors)
 omega_i_series   ???
 onewire          OneWire temperature sensors in FOE
 piE625-M2        M2 pitch piezo controller
@@ -97,7 +98,7 @@ cam01            DM1 beam diagnostic
 cam02            DM2 beam diagnostic
 cam03            DM3 beam diagnostic
 cam04            unused prosilica
-cam07            
+cam07            older gigE camera
 cam08            Mako gigE camera (XAS end station)
 cam09            Mako gigE camera (XAS end station)
 =============== =======================================================
@@ -113,3 +114,8 @@ cam09            Mako gigE camera (XAS end station)
 .. note:: The ``logitechF710`` IOC continues to run on ``xf06bm-ioc2``
 	  for now.  It might be moved to a meerkat.  It requires a USB
 	  connection, which precludes running on a VM.
+
+.. note:: These two IOCs run on xf06bm-disp2
+
+   * cam05: USB camera at goniometer
+   * cam06: USB camera at goniometer

@@ -54,6 +54,10 @@ the |bsui| command line.  Here is an example:
    ==============================================================================
 
 
+.. todo:: Bring ``%m`` up-to-date with the current state of the table
+          and stages.  Then document it here correctly.
+
+
 See :numref:`Section %s <iocs>` for details about the IOCs running the
 beamline instrumentation.
 
@@ -89,7 +93,7 @@ These stages sit on top of the XAFS optical table.
    ``xafs_roll``   tilt         degrees    Huber tilt stage         |plus| more positive
    ``xafs_rots``   rotary       degrees    small rotary stage       |plus| clockwise, - |widdershins|
    ``xafs_garot``  rotary       degrees    g.a. rotary stage        |plus| clockwise, - |widdershins|
-   ``xafs_spare``  linear       mm         spare linear stage       
+   ``xafs_spare``  linear       mm         spare linear stage       (depends on setup)
    ``xafs_bsx``    linear       mm         beam stop stage          |plus| outboard, - inboard
    ``xafs_bsy``    linear       mm         beam stop stage          |plus| up, - down
    ``xafs_adx``    linear       mm         area detector stage      |plus| outboard, - inboard
@@ -104,11 +108,16 @@ i.b. = inboard  |blackcircle|
 u.s. = upstream  |blackcircle|
 d.s. = downstream
 
-Note that the ``xafs_pitch`` stage is not right handed in the beamline
-coordinate system.  This is the more intuitive setting for how that
-stage is typically used.
+.. admonition:: Notes on XAFS stages
+   :class: notes
 
-``xafs_yd`` is the motor driving the coupled downstream jacks.
+   1. The ``xafs_pitch`` stage is *not* right handed in the beamline
+      coordinate system.  This was a conscious choice |nd| this is the
+      more intuitive setting for how that stage is typically used in
+      glancing angle experiments..
+
+   2. ``xafs_yd`` is the motor driving the coupled downstream jacks,
+      which used to be called ``xafs_ydo`` and ``xafs_ydi``.
 
 ----
 
@@ -267,8 +276,9 @@ are the same for all sample stage motors.
    high limits individually.
 
 **Setting soft limits**
-   To set the soft limits on a sample stage, do something like
-   ``xafs_y.llm.put(5)`` or ``xafs_y.hlm.put(85)``
+   To set the soft limits (``hlm`` = "high limit", ``llm`` = "low
+   limit") on a sample stage, do something like ``xafs_y.llm.put(5)``
+   or ``xafs_y.hlm.put(85)``
 
 **Reference wheel** 
    :numref:`The reference stage (Section %s) <foilholder>` is a

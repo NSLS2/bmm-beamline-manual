@@ -1293,8 +1293,8 @@ You will be presented with a login screen like the one shown in
 Click on the green "Sign in with BNL EntraID" button.  You will be
 prompted for your BNL email address and password.  Note, this is
 asking for your `BNL` email address, not your email address at your
-home institution |nd| so something like ``qsmith@bnl.gov`` rather than
-``quintin.smith@university.edu``.  Once you enter your password, check
+home institution |nd| so something like ``bravel@bnl.gov`` rather than
+``bruce.ravel@university.edu``.  Once you enter your password, check
 your phone for a DUO push.
 
 If this is your first time authenticating in this way, you may have to

@@ -157,6 +157,23 @@ arguments that they have special names.
 
      yield from mirror_pitch(mirror='m3')
 
+**DCM roll scan**
+   This command::
+
+     RE(dcmroll())
+     
+   does a scan of the roll of the monochromator second crystal to
+   center the beam on the hutch slits in the horizontal direction.
+   This is only necessary when using focused beam ||nd| photon
+   delivery modes A, B, and C.
+
+   This scan is used to optimize the beam intensity near the end of
+   the ``change_edge()`` command to optimize intensity at the sample.
+
+   You can put this scan in a macro using::
+
+     yield from dcmroll()
+
 **Align ex situ sample holder**
    If the *ex situ* sample wheel is in approximately the right
    position such that X-rays are passing through a slot on the outer
