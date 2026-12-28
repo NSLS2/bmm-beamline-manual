@@ -122,6 +122,21 @@ If using the focusing mirror, do this:
 Excluding the ``focus`` argument |nd| or setting it to False |nd|
 indicates setup for collimated beam.
 
+
+While it is not necessary to explicitly state the edge when measuring
+a K or L\ :sub:`3` edge |nd| there are no elements which have both K
+and L\ :sub:`3` edges in the energy range of BMM and the
+``change_edge()`` assumes the L\ :sub:`3` edge |nd| moving to the L\
+:sub:`2` and L\ :sub:`1` edges must be explicit.
+
+.. code-block:: python
+
+   RE(change_edge('Ho', edge="L2"))
+
+See :numref:`Section %s <change_edge_command>` for complete details of the
+``change_edge()`` command.
+
+
 This edge change can be put into a :numref:`macro (see Section %s)
 <macro>` like so:
 
@@ -136,6 +151,7 @@ or
    yield from change_edge('Fe', focus=True)
 
 A macro can manage energy changes while you sleep!
+
 
 .. _foilholder:
 
@@ -181,6 +197,9 @@ translating to the correct ring on the wheel.
 The ``change_edge()`` command does this automatically, so long as the
 target edge is available on the reference holder.
 
+The elements on the reference wheel are tabulated in :numref:`Section
+%s <reference-wheel>`.
+
 The reference wheel content is configured as a python dictionary.  See
 ``xafs_ref.mapping``, `defined here
 <https://github.com/NSLS2/bmm-profile-collection/blob/main/startup/BMM/user_ns/instruments.py#L335>`__.
@@ -221,6 +240,9 @@ BMM's collection.
   from the corresponding channels of the Struck multichannel scalar.  It
   will also perform the dead-time correction using the correct signal
   chains for the selected element. 
+
+
+.. _change_edge_command:
 
 Parameters for the change_edge() command
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

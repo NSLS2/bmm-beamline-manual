@@ -907,6 +907,10 @@ times for each row are added up.
 Data evaluation
 ---------------
 
+.. todo::
+   This is currently disabled.  This functionality needs to be moved
+   to the kafka consumer for reasons of secure access to Tiled.
+
 The thing about :numref:`automation of measurements (Section %s)
 <automation>` is that the beamline is left unattended for extended
 periods.  Sometimes things happen at the unattended beamline,
@@ -1057,8 +1061,8 @@ spectra and displaying on a log scale on the y-axis:
    at 6560 eV.  There is a very small peak at the Mn K\ |alpha|
    energy, marked by the green circle.
 
-While tiny, this Mn contamination had a noticeable impact on the
-measured EXAFS data.  This sort of forensic work is enabled by the
+While tiny, this Mn contamination had a measurable impact on the
+EXAFS data.  This sort of forensic work is enabled by the
 ``xrfat`` command.
 
 The plots shown in :numref:`Ndsample` can be overplotted using the

@@ -54,6 +54,7 @@ BMM is NIST's :red:`B`\ eamline for :red:`M`\ aterials :red:`M`\ easurement.
    desktop.rst
    profile.rst
    kafka.rst
+   vms.rst
    ionchambers.rst
    details.rst
    reflectivity.rst
