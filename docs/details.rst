@@ -1988,6 +1988,30 @@ with 10% unless it is lifting something heavy".
    PEWIN and the Power PMAC actually work...
 
 
+XRF cups for liquid samples
+---------------------------
+
+A good way of measuring fluorescence XAS on liquid samples is to
+contain the liquid in an open-ended X-Cell cup.  Use thin polymer film
+to cover the opening and slide the collar on to make a seal. 
+
+The cup is then turned sideways to present the sample for measurement.
+
+.. _fig-spexcup:
+.. figure:: _images/instrumentation/spex_cup.jpg
+   :target: _images/spex_cup.jpg
+   :width: 40%
+   :align: center
+
+This is a good solution when sample volumes are rather large.  Smaller
+sample volumes would probably be better off in a kapton capillary.
+
+
+`Here is one vendor of X-Cell cups
+<https://cpsampleprep.com/accessoryproduct/accessoryproductdetails/31-mm-open-ended-x-cell>`__.
+
+
+
 Vortex pressure
 ---------------
 
